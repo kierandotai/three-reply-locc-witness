@@ -1,0 +1,10 @@
+{
+  "binary_upper_bound": "769560587/862153925",
+  "binary_upper_display": 0.8926023122843174,
+  "oneway_rational_part": "18304000/34486157",
+  "oneway_radicand": "1208425910780493/23785900492572980",
+  "strict_comparison_4Q_minus_delta_squared": "53733831006177056/743309390392905625",
+  "comparison_passed": true,
+  "cycle56_code_used": false,
+  "numerical_optimization_performed": false
+}

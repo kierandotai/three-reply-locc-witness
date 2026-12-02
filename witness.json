@@ -1,0 +1,9 @@
+{
+  "alice_rank_one_supports_branch_0": [[80, -33, 0, 0], [0, 0, 33, 80]],
+  "alice_readout_coefficients_for_plus_and_minus": [73, 75],
+  "bob_resource_u": [2289, 5720, 6161],
+  "bob_resource_v": [-15336, 6623, 16705],
+  "triplet_prior": [27456000, 34486157],
+  "resource_schmidt_vector": [4, 3, 5],
+  "certified_gain_floor": [3, 4000000]
+}
