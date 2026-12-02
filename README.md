@@ -2,14 +2,14 @@
 
 Kieran Sweeney · 2 December 2026 · kieran@kierans.net
 
-**Status: no subject-matter review yet.** This note asks one person in the field to check it. Code and data are in the accompanying archive `three-reply-locc-witness`. `MANIFEST.md` lists every code and data file with its SHA-256, and the SHA-256 of `MANIFEST.md` itself is `99a11406c7d5ef831081581c2ad2cded6565e58865c3ef449f850584d8600850`.
+**Status: no subject-matter review yet.** This note asks one person in the field to check it. Code and data are in the accompanying archive at https://github.com/kierandotai/three-reply-locc-witness, release tag `v1.1`. `MANIFEST.md` lists every code and data file with its SHA-256, and the SHA-256 of `MANIFEST.md` itself is `cbaa4ae95d218133f312f255a6a811fd027bc3fef8eccec66d5c244f003d1723`.
 
 ## Main statements
 
 The setting is binary-first, two-message LOCC: Alice measures and sends one bit, Bob measures and replies with one of $k$ symbols, and Alice decides.
 
 1. At the reference parameters below, an explicit protocol with $k = 3$ scores strictly above the one-way optimum $L_1$. The comparison is exact. It is conditional on the derivation of $L_1$ cited below.
-2. No binary-first protocol with $k = 2$ exceeds $0.8926$, which is below $L_1$. So in the binary-first model, three is the smallest reply alphabet that beats the one-way optimum.
+2. No binary-first protocol with $k = 2$ exceeds $769560587/862153925 < 0.892603$, which is below $L_1$. So in the binary-first model, three is the smallest reply alphabet that beats the one-way optimum.
 3. With the protocol held fixed, the advantage persists on a connected region of priors and helper states, shown in the figure.
 
 ## Setup
@@ -47,7 +47,7 @@ The gain exceeds $3/4000000$ in exact rational arithmetic. In error probability:
 
 - **The witness, exactly, three ways.** `verify_witness.py` (Python fractions, helper pair contracted first), `replay_witness.cjs` (Node BigInt, full $16\times16$ operator) and `independent_check.py` (a separate implementation built from the setup above). All three return the same fraction. They also check that every operator is a projector, that Bob's three outcomes sum to the identity, and that Alice's final effects lie inside her first one.
 - **Benchmark consistency.** `oneway_search.py` maximizes over one-way protocols with rank-one measurements of 4 to 16 outcomes from 105 random starts at the reference parameters. `reach_check.py` repeats a smaller search at four other parameter settings. In every case the best value found agrees with $L_1$ to within $10^{-13}$ and never exceeds it.
-- **Two replies at the reference parameters.** `audit/TWO-REPLY-DERIVATION.md` bounds every binary-first protocol with a two-symbol reply by $2p - 1 + 2b\max(\lambda, 1-\lambda)$, which is $769560587/862153925 \approx 0.8926$ here. `audit/binary_bound.py` checks the comparison with $L_1$ exactly. `two_reply_search.py` searches that model numerically from 150 starts and finds nothing above $0.787$.
+- **Two replies at the reference parameters.** `audit/TWO-REPLY-DERIVATION.md` bounds every binary-first protocol with a two-symbol reply by $2p - 1 + 2b\max(\lambda, 1-\lambda)$, which is $769560587/862153925 < 0.892603$ here. `audit/binary_bound.py` checks the comparison with $L_1$ exactly. `two_reply_search.py` searches that model numerically from 150 starts and finds nothing above $0.787$.
 - **Two replies across the region.** The item "Reply count within the audit's model" in `audit/reach-map/result.md` gives an exact inequality: $L_1$ exceeds the two-reply bound by at least $811/43068 \approx 0.0188$ on the rectangle $39/50 < p < 13/16$, $33/50 < t < 81/100$, where $t = \sqrt{\lambda/(1-\lambda)}$. That rectangle contains the whole region in the figure.
 - **Local certificate.** With the protocol held fixed, `audit/region.py` certifies with exact Bernstein coefficients that the gain stays above $7\times10^{-7}$ on the rectangle $|p - p_0| \le 10^{-4}$, $|w - 1/3| \le 10^{-4}$, where the helper amplitudes are written $\big(\tfrac{1-w^2}{1+w^2}, \tfrac{2w}{1+w^2}\big)$.
 - **Region map.** `audit/reach-map/analyze.py` computes the exact algebraic boundary of the region where the fixed protocol beats $L_1$. `reach_check.py` recomputes the map numerically and matches both sections through the reference parameter point to ten digits.

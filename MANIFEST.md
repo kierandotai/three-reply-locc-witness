@@ -2,11 +2,11 @@
 
 Archive: `three-reply-locc-witness`. Prepared 2 December 2026.
 
-This file lists every code and data file in the archive with its SHA-256. `README.md` and `note.pdf` are not listed, because `README.md` cites the checksum of this file. `note.pdf` is built from `README.md` with `pandoc README.md -o note.pdf --pdf-engine=xelatex -V geometry:margin=0.75in -V fontsize=10pt`.
+This file lists every code and data file in the archive with its SHA-256. `README.md` and `note.pdf` are not listed, because `README.md` cites the checksum of this file. `note.pdf` is built from `README.md` by `build_note.py`, which replaces the Rerun section with a short pointer to the README and calls pandoc with xelatex.
 
 ## Tool versions
 
-- OpenAI Codex CLI 0.172.0. The local configuration read on 2 December 2026 names the model `gpt-6.2-sol` with reasoning effort `xhigh`. The model used by each individual Codex session was not recorded separately.
+- OpenAI Codex CLI 0.172.0. The witness-generating session metadata records `gpt-6.2-sol` with reasoning effort `xhigh`. Model attribution for the remaining Codex sessions has not been verified.
 - Anthropic Claude: Claude Fable 5.2 (`claude-fable-5-2`).
 - The scripts were rerun with Python 3.14.10 and Node 25.2.1.
 
@@ -55,3 +55,9 @@ Region map. A further OpenAI Codex session on 2 December 2026. Two wording edits
 | `audit/reach-map/boundary.csv` | `3d5275b66cf4fbe9ae6aa5aecbcd850bc4ddd5f1730fc057114d096a13873725` |
 | `audit/reach-map/werner-reach.png` | `322592eaf9c97db76dd4fe5b96dcbf45dd233478b4e36e573e5aec9999e51c98` |
 | `audit/reach-map/werner-reach.svg` | `2428c6f78202bb0769a79ee7f40003ac97976b0666e0020a53a7613f664efb0a` |
+
+Build script for the PDF. Written with Anthropic Claude on 2 December 2026.
+
+| File | SHA-256 |
+| --- | --- |
+| `build_note.py` | `7186ee1c0a41ac02a4b266a566165689bb56915f89f411e8bad6da736214672c` |
